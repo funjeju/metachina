@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ──────────────────────────────────────────────
+   PromptForge Design Tokens (docs/06-design-system.md)
+   모든 색은 CSS 변수만 사용. raw hex 직접 입력 금지.
+   ────────────────────────────────────────────── */
+
+:root {
+  /* Surface */
+  --bg:            #F2F2F2;
+  --surface:       #FFFFFF;
+  --surface-2:     #E9E9EF;
+  --border:        #CFCFD3;
+
+  /* Text */
+  --text:          #20212E;
+  --text-muted:    #919496;
+  --text-faint:    #B0B3BD;
+
+  /* Accents */
+  --accent:        #EC807F;
+  --accent-grad-a: #EC807F;
+  --accent-grad-b: #EC997C;
+  --accent-tint:   #E7BAB2;
+  --blue:          #707FD3;
+  --green:         #59846D;
+
+  /* Feedback */
+  --success:       #59846D;
+  --warning:       #EC997C;
+  --danger:        #EC807F;
+
+  /* Signature gradient */
+  --gradient-brand: linear-gradient(135deg, #EC807F 0%, #EC997C 100%);
+
+  /* Radius */
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(32,33,46,0.04);
+  --shadow-md: 0 4px 16px rgba(32,33,46,0.06);
+  --shadow-lg: 0 12px 32px rgba(32,33,46,0.08);
+
+  /* shadcn/ui compatibility mappings */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --accent-shadcn: var(--accent-tint);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --destructive-foreground: #FFFFFF;
+  --ring: var(--accent);
+  --input: var(--border);
+
+  /* Chart colors */
+  --chart-1: #EC807F;
+  --chart-2: #707FD3;
+  --chart-3: #59846D;
+  --chart-4: #EC997C;
+  --chart-5: #20212E;
+}
+
+/* DESIGN: dark tentative (docs/06) — 다크 디자인 시안 수령 시 교체 */
+.dark {
+  --bg:            #16171F;
+  --surface:       #20212E;
+  --surface-2:     #2A2C3A;
+  --border:        #34374A;
+  --text:          #F2F2F2;
+  --text-muted:    #9A9DAB;
+  --text-faint:    #6B6E80;
+  --accent:        #EC807F;
+  --accent-grad-a: #EC807F;
+  --accent-grad-b: #EC997C;
+  --accent-tint:   #3A2E30;
+  --blue:          #8A98E0;
+  --green:         #6FA587;
+  --success:       #6FA587;
+  --warning:       #EC997C;
+  --danger:        #EC807F;
+  --gradient-brand: linear-gradient(135deg, #EC807F 0%, #EC997C 100%);
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.4);
+
+  /* shadcn/ui compatibility */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --accent-shadcn: var(--accent-tint);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --destructive-foreground: #FFFFFF;
+  --ring: var(--accent);
+  --input: var(--border);
+}
+
+/* ──────────────────────────────────────────────
+   Tailwind v4 Theme Inline
+   ────────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Pretendard', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar-ring: var(--border);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-accent-foreground: var(--text);
+  --color-sidebar-accent: var(--surface-2);
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-foreground: var(--text);
+  --color-sidebar: var(--surface);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent-shadcn);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Custom PromptForge tokens */
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted-text: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-coral: var(--accent);
+  --color-coral-grad-a: var(--accent-grad-a);
+  --color-coral-grad-b: var(--accent-grad-b);
+  --color-coral-tint: var(--accent-tint);
+  --color-brand-blue: var(--blue);
+  --color-brand-green: var(--green);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-card: var(--shadow-md);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Custom Scrollbar
+   ────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: var(--radius-pill);
+  }
+
+  /* Tabular nums for metrics */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

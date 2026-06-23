@@ -1,0 +1,58 @@
+// DECISION: Firestore → Prisma/SQLite (환경 적응)
+// DECISION: 첫 모듈 = image_prompt (이미지 생성 프롬프트)
+// 참조: docs/03-backend-data.md Firestore 스키마 → Prisma 모델 변환
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  uid          String?  // null = 게스트 세션
+  inputText    String   // 유저 원본 입력
+  intentGuess  String?  // 1층 추측 의도
+  questions    String?  // JSON: Question[] — 1층이 생성한 객관식 질문
+  answers      String?  // JSON: Answer[] — 유저 선택
+  routedModule String?  // "image_prompt" 등 모듈명 (MVP: 단일 모듈)
+  finalPrompt  String?  // 3층이 생성한 최종 프롬프트
+  assumptions  String?  // JSON: string[] — 자동 설정값
+  editHint     String?  // 개선 힌트
+  outputLang   String   @default("ko") // 생성 프롬프트 언어
+  locale       String   @default("ko") // UI 언어
+  createdAt    DateTime @default(now())
+  completedAt  DateTime?
+  user         User?    @relation(fields: [uid], references: [id], onDelete: SetNull)
+
+  usageLogs UsageLog[]
+}
+
+model UsageLog {
+  id           String   @id @default(cuid())
+  sessionId    String
+  session      Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  uid          String?
+  layer        String   // "intent" | "generate"
+  model        String?  // 사용한 LLM 모델명
+  inputTokens  Int      @default(0)
+  outputTokens Int      @default(0)
+  latencyMs    Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String?  @unique
+  name       String?
+  role       String   @default("user") // "user" | "admin"
+  locale     String   @default("ko")
+  theme      String   @default("system") // "dark" | "light" | "system"
+  planTier   String   @default("free") // DECISION: 2차 결제 도입 전까지 free
+  createdAt  DateTime @default(now())
+  lastLoginAt DateTime?
+  sessions   Session[]
+}
